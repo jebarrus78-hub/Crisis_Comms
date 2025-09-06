@@ -1,0 +1,39 @@
+CRISIS COMMUNICATIONS GENERATOR - QUICK START
+============================================
+
+🚀 FASTEST WAY TO GET STARTED:
+
+1. Windows Users:
+   - Double-click "Launch-Standalone.bat"
+
+2. Mac/Linux Users:
+   - Double-click "Launch-Standalone.sh"
+
+3. Alternative (Any OS):
+   - Double-click "Crisis-Communications-Standalone.html"
+
+📋 WHAT THIS DOES:
+- Opens the Crisis Communications Generator in your web browser
+- No installation required
+- Works completely offline
+- Generates professional crisis communication templates
+
+🎯 HOW TO USE:
+1. Fill out the required fields (marked with *)
+2. Click "Generate" 
+3. Copy the result to clipboard or download as file
+
+💡 TIPS:
+- All required fields must be completed
+- Press Enter within text areas to create multiple bullet points
+- Your last submission is automatically saved locally
+- No internet connection needed after opening
+
+For detailed instructions, see README-Standalone.md
+
+🔧 SYSTEM REQUIREMENTS:
+- Any modern web browser (Chrome, Firefox, Safari, Edge)
+- No additional software needed
+- Works on Windows, Mac, Linux
+- Runs on desktop, tablet, or mobile
+

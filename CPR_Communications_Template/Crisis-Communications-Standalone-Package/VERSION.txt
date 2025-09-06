@@ -1,0 +1,28 @@
+Crisis Communications Generator - Standalone Package
+==================================================
+
+Version: 1.0
+Build Date: Thu Aug  7 14:07:39 EDT 2025
+Package Created: Thu Aug  7 14:07:39 EDT 2025
+
+Files Included:
+- Crisis-Communications-Standalone.html (Main Application)
+- Launch-Standalone.sh (Mac/Linux Launcher)
+- Launch-Standalone.bat (Windows Launcher)
+- Launch-Standalone.ps1 (PowerShell Launcher)
+- README-Standalone.md (Detailed Documentation)
+- QUICK-START.txt (Quick Start Guide)
+- VERSION.txt (This File)
+
+Features:
+✅ Fully standalone - no server required
+✅ Works offline - no internet needed
+✅ Cross-platform compatible
+✅ Professional template generation
+✅ Form validation and error handling
+✅ Copy to clipboard functionality
+✅ Export to file capability
+✅ Responsive design for all devices
+
+This package contains everything needed to run the Crisis Communications 
+Generator on any computer with a modern web browser.

@@ -1,0 +1,3 @@
+{"timestamp": "2025-07-14T08:52:35.713720", "original": "Original text", "suggestion": "AI suggestion 1", "action": "accepted"}
+{"timestamp": "2025-07-14T08:52:35.713981", "original": "Original text", "suggestion": "AI suggestion 2", "action": "rejected"}
+{"timestamp": "2025-07-14T08:52:35.714052", "original": "Original text", "suggestion": "AI suggestion 3", "action": "modified"}

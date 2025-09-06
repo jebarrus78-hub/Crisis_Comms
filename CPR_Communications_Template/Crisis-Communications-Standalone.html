@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crisis Communications Generator - Standalone</title>
+    <meta name="description" content="A user-friendly web application for generating professional crisis communications templates">
+    
+    <!-- Material UI Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- React and Material-UI CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@mui/material@5.14.20/umd/material-ui.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            color: #333;
+        }
+        
+        /* Container styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        
+        .paper {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Typography */
+        h1 {
+            color: #1976d2;
+            font-size: 2.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        h2 {
+            color: #1976d2;
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        /* Form styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .required::after {
+            content: " *";
+            color: #d32f2f;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #1976d2;
+            background: white;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .multiline-2 { min-height: 80px; }
+        .multiline-3 { min-height: 120px; }
+        
+        .helper-text {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+        
+        /* Button styles */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: none;
+            font-family: inherit;
+        }
+        
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-primary {
+            background-color: #1976d2;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1565c0;
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: #1976d2;
+            border: 2px solid #1976d2;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1976d2;
+            color: white;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 40px;
+            border: 1px solid #1976d2;
+            background: white;
+            color: #1976d2;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-icon:hover {
+            background: #1976d2;
+            color: white;
+        }
+        
+        /* Alert styles */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .alert-error {
+            background-color: #ffebee;
+            border: 1px solid #f44336;
+            color: #c62828;
+        }
+        
+        /* Output styles */
+        .output-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e0e0e0;
+        }
+        
+        .output-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .output-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .output-content {
+            background-color: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-line;
+            word-break: break-word;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .paper {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .output-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+        
+        /* Material Icons */
+        .material-icons {
+            font-family: 'Material Icons';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+        }
+        
+        /* Success message */
+        .success-message {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #4caf50;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .success-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Hide elements when not needed */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="paper">
+            <h1>Crisis Communications Generator</h1>
+            
+            <!-- Error Messages -->
+            <div id="error-messages" class="hidden"></div>
+            
+            <!-- Form -->
+            <form id="crisis-form">
+                <div class="form-group">
+                    <label for="executiveSummaryTitle">Executive Summary Title (Optional)</label>
+                    <input 
+                        type="text" 
+                        id="executiveSummaryTitle" 
+                        name="executiveSummaryTitle"
+                        placeholder="Increased Volcano Activity near MXC - Informational"
+                    >
+                    <div class="helper-text">Optional: Brief title for the executive summary</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="currentStatus" class="required">Current Status</label>
+                    <textarea 
+                        id="currentStatus" 
+                        name="currentStatus" 
+                        class="multiline-3" 
+                        required
+                        placeholder="Popocatepetl Volcano is on Phase-3 Yellow alert (Medium), and moderated ash rain and explosion activity were observed in a 7.5-mile radius."
+                    ></textarea>
+                    <div class="helper-text">Required: Describe the current status</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="currentImpact" class="required">Current Impact</label>
+                    <textarea 
+                        id="currentImpact" 
+                        name="currentImpact" 
+                        class="multiline-3" 
+                        required
+                        placeholder="RCDN5 is fully powered for both AC and DC. CXC Lab teams and COE (Center of Excellence) have successfully powered on all equipment and are functioning normally."
+                    ></textarea>
+                    <div class="helper-text">Required: Describe the current impact</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="actionsUnderway" class="required">Actions Underway</label>
+                    <textarea 
+                        id="actionsUnderway" 
+                        name="actionsUnderway" 
+                        class="multiline-2" 
+                        required
+                        placeholder="Managers advised to reach out, monitoring ongoing."
+                    ></textarea>
+                    <div class="helper-text">Required: Actions currently being taken</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="nextSteps" class="required">Next Steps</label>
+                    <textarea 
+                        id="nextSteps" 
+                        name="nextSteps" 
+                        class="multiline-2" 
+                        required
+                        placeholder="TAC BFT is meeting to discuss the response plan. Further communication will be sent once the discussion is completed:"
+                    ></textarea>
+                    <div class="helper-text">Required: Immediate next steps</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cxcStatus" class="required">CXC Status</label>
+                    <textarea 
+                        id="cxcStatus" 
+                        name="cxcStatus" 
+                        class="multiline-2" 
+                        required
+                        placeholder="The long-term solution will be implemented before June 2024, next steps will be communicated before the next maintenance window."
+                    ></textarea>
+                    <div class="helper-text">Required: Status of the CXC</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="nextUpdate">Next Update (Optional)</label>
+                    <input 
+                        type="text" 
+                        id="nextUpdate" 
+                        name="nextUpdate"
+                        placeholder="Further communication will be sent if activity increases."
+                    >
+                </div>
+                
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Generate</button>
+                    <button type="button" class="btn btn-secondary" onclick="clearForm()">Clear</button>
+                </div>
+            </form>
+            
+            <!-- Generated Output -->
+            <div id="output-section" class="output-section hidden">
+                <div class="output-header">
+                    <h2>Generated Communication</h2>
+                    <div class="output-actions">
+                        <button type="button" class="btn-icon" onclick="copyToClipboard()" title="Copy to clipboard">
+                            <span class="material-icons">content_copy</span>
+                        </button>
+                        <button type="button" class="btn-icon" onclick="exportToFile()" title="Export to file">
+                            <span class="material-icons">download</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="output-content" class="output-content"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Message -->
+    <div id="success-message" class="success-message">
+        Copied to clipboard!
+    </div>
+    
+    <script>
+        // Form data and state management
+        let formData = {};
+        let errors = [];
+        
+        // Form elements
+        const form = document.getElementById('crisis-form');
+        const errorContainer = document.getElementById('error-messages');
+        const outputSection = document.getElementById('output-section');
+        const outputContent = document.getElementById('output-content');
+        const successMessage = document.getElementById('success-message');
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            form.addEventListener('submit', handleSubmit);
+            
+            // Add input listeners to clear errors when typing
+            const inputs = form.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    if (errors.length > 0) {
+                        clearErrors();
+                    }
+                });
+            });
+        });
+        
+        // Form submission handler
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formElements = form.elements;
+            formData = {};
+            
+            for (let element of formElements) {
+                if (element.name) {
+                    formData[element.name] = element.value.trim();
+                }
+            }
+            
+            // Validate form
+            if (validateForm()) {
+                generateOutput();
+            }
+        }
+        
+        // Form validation
+        function validateForm() {
+            errors = [];
+            
+            const requiredFields = [
+                { field: 'currentStatus', label: 'Current Status' },
+                { field: 'currentImpact', label: 'Current Impact' },
+                { field: 'actionsUnderway', label: 'Actions Underway' },
+                { field: 'nextSteps', label: 'Next Steps' },
+                { field: 'cxcStatus', label: 'CXC Status' }
+            ];
+            
+            requiredFields.forEach(({ field, label }) => {
+                if (!formData[field] || formData[field].length === 0) {
+                    errors.push(`${label} is required`);
+                }
+            });
+            
+            if (errors.length > 0) {
+                showErrors();
+                return false;
+            }
+            
+            clearErrors();
+            return true;
+        }
+        
+        // Show validation errors
+        function showErrors() {
+            let errorHtml = '<div class="alert alert-error">';
+            errorHtml += '<strong>Please fix the following errors:</strong>';
+            errorHtml += '<ul style="margin: 0.5rem 0 0 1.5rem;">';
+            
+            errors.forEach(error => {
+                errorHtml += `<li>${error}</li>`;
+            });
+            
+            errorHtml += '</ul></div>';
+            
+            errorContainer.innerHTML = errorHtml;
+            errorContainer.classList.remove('hidden');
+            
+            // Scroll to errors
+            errorContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Clear validation errors
+        function clearErrors() {
+            errors = [];
+            errorContainer.innerHTML = '';
+            errorContainer.classList.add('hidden');
+        }
+        
+        // Generate output
+        function generateOutput() {
+            // Helper function to add bullets to every line
+            function addBulletsToLines(text) {
+                return text
+                    .split('\\n')
+                    .map(line => line.trim())
+                    .filter(line => line.length > 0)
+                    .map(line => `• ${line}`)
+                    .join('\\n');
+            }
+            
+            let output = '';
+            
+            // Executive Summary Title - Always show header, with or without title
+            if (formData.executiveSummaryTitle && formData.executiveSummaryTitle.trim()) {
+                const title = `Executive Summary: ${formData.executiveSummaryTitle}`;
+                output += `${title}\\n${'='.repeat(title.length)}\\n\\n`;
+            } else {
+                const title = 'Executive Summary';
+                output += `${title}\\n${'='.repeat(title.length)}\\n\\n`;
+            }
+            
+            // Current Status (required)
+            output += `${addBulletsToLines(formData.currentStatus)}\\n\\n`;
+            
+            // Current Impact (required)
+            output += `${addBulletsToLines(formData.currentImpact)}\\n\\n`;
+            
+            // Actions Underway (required)
+            output += `${addBulletsToLines(formData.actionsUnderway)}\\n\\n`;
+            
+            // Next Steps (required)
+            output += `${addBulletsToLines(formData.nextSteps)}\\n\\n`;
+            
+            // CXC Status (required)
+            const cxcTitle = 'CXC Status';
+            output += `${cxcTitle}\\n${'='.repeat(cxcTitle.length)}\\n${addBulletsToLines(formData.cxcStatus)}\\n\\n`;
+            
+            // Next Update (optional)
+            if (formData.nextUpdate && formData.nextUpdate.trim()) {
+                const nextUpdateTitle = 'Next Update';
+                output += `${nextUpdateTitle}\\n${'='.repeat(nextUpdateTitle.length)}\\n${addBulletsToLines(formData.nextUpdate)}`;
+            }
+            
+            // Display the output
+            outputContent.textContent = output.trim();
+            outputSection.classList.remove('hidden');
+            
+            // Scroll to output
+            outputSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Save to localStorage
+            saveToLocalStorage();
+        }
+        
+        // Save data to localStorage
+        function saveToLocalStorage() {
+            const dataToSave = {
+                formData: formData,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('crisisCommLastSubmission', JSON.stringify(dataToSave));
+        }
+        
+        // Copy to clipboard
+        async function copyToClipboard() {
+            const content = outputContent.textContent;
+            
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(content);
+                } else {
+                    // Fallback for older browsers
+                    const textArea = document.createElement('textarea');
+                    textArea.value = content;
+                    textArea.style.position = 'fixed';
+                    textArea.style.left = '-999999px';
+                    textArea.style.top = '-999999px';
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    document.execCommand('copy');
+                    textArea.remove();
+                }
+                
+                showSuccessMessage('Copied to clipboard!');
+            } catch (err) {
+                console.error('Failed to copy to clipboard:', err);
+                showSuccessMessage('Failed to copy. Please select and copy manually.');
+            }
+        }
+        
+        // Export to file
+        function exportToFile() {
+            const content = outputContent.textContent;
+            const filename = `crisis-communication-${new Date().toISOString().split('T')[0]}.txt`;
+            
+            try {
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                
+                showSuccessMessage('File downloaded!');
+            } catch (err) {
+                console.error('Failed to export file:', err);
+                showSuccessMessage('Failed to export file.');
+            }
+        }
+        
+        // Clear form
+        function clearForm() {
+            form.reset();
+            formData = {};
+            clearErrors();
+            outputSection.classList.add('hidden');
+            localStorage.removeItem('crisisCommLastSubmission');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Show success message
+        function showSuccessMessage(message) {
+            successMessage.textContent = message;
+            successMessage.classList.add('show');
+            
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Load saved data on page load (optional - commented out to start fresh)
+        /*
+        window.addEventListener('load', function() {
+            const savedData = localStorage.getItem('crisisCommLastSubmission');
+            if (savedData) {
+                try {
+                    const parsed = JSON.parse(savedData);
+                    if (parsed.formData) {
+                        // Restore form data
+                        Object.keys(parsed.formData).forEach(key => {
+                            const element = form.elements[key];
+                            if (element) {
+                                element.value = parsed.formData[key];
+                            }
+                        });
+                    }
+                } catch (error) {
+                    console.error('Error loading saved data:', error);
+                }
+            }
+        });
+        */
+    </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# Get the directory of this script
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/../../../" && pwd)"
+
+# Change to project directory
+cd "$PROJECT_DIR"
+
+# Run the quick launcher
+exec ./quick-launch.sh
